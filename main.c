@@ -6,8 +6,8 @@ int	main(void)
 	int		fd;
 	
 	fd = open("tester.txt", O_RDONLY);
-	if (fd < 0)
-		return (1);
+	/* if (fd < 0)
+		return (1); */
 	while ((line = get_next_line(fd)))
 	{
 		write(1, line, ft_strlen(line));

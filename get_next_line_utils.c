@@ -155,7 +155,7 @@ char *join_and_free(char *stash, char *temp_str)
 	return (stash);
 }
 
-char *read_and_update_stash(int fd, char *stash)
+/* char *read_and_update_stash(int fd, char *stash)
 {
     char buffer[BUFFER_SIZE + 1];
     ssize_t bytes;
@@ -174,4 +174,34 @@ char *read_and_update_stash(int fd, char *stash)
         return NULL;
     }
     return stash;
+} */
+
+char *read_and_update_stash(int fd, char *stash)
+{
+    char    *buffer;
+    ssize_t bytes;
+
+    bytes = 1;
+	buffer = malloc(BUFFER_SIZE + 1);
+    while ((!stash || !ft_strchr(stash, '\n')) && bytes > 0)
+    {
+        bytes = read(fd, buffer, BUFFER_SIZE);
+        if (bytes < 0)
+        {
+            free(stash);
+			free(buffer);
+            return NULL;
+        }
+        buffer[bytes] = '\0';
+        stash = join_and_free(stash, buffer);
+        if (!stash)
+		{
+			free(buffer);
+			return NULL;
+		}
+            
+    }
+	free(buffer);
+    return stash;
 }
+
